@@ -1,0 +1,88 @@
+// === Note Container & ProseMirror ===
+.note-container {
+  .note-header {
+    display: flex;
+    align-items: center;
+    align-content: center;
+    padding: 0.4rem 1rem 0.4rem 0.6rem;
+    font-size: large;
+    background: var(--pokeymanz-color-ui-red);
+    border-radius: 0.4rem 0.4rem 0 0;
+    color: white;
+    font-weight: bold;
+    margin: 0.5rem 0 0;
+
+    * {
+      margin: auto 5px;
+    }
+  }
+
+  .note-content {
+    background: rgba(0, 0, 0, 0.3);
+
+    :is(.prosemirror, prose-mirror) {
+      button.toggle {
+        top: 5px;
+        right: 5px;
+        width: 1.875rem;
+
+        i {
+          height: var(--font-size-14);
+          width: var(--font-size-14);
+        }
+      }
+
+      .editor-content {
+        padding-left: 0.75rem;
+      }
+    }
+  }
+}
+
+// === Horizontal Dividers ===
+.pokeymanz {
+  hr.pokeymanz-hr {
+    --hr-gradient: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--pokeymanz-color-ui-red) 50%,
+      transparent 100%
+    );
+    --hr-border: 2px groove var(--pokeymanz-color-ui-red);
+    margin: 0.5rem 0;
+  }
+
+  div.hr-text {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 0.5rem 0;
+    gap: 0.5rem;
+    font: bold 1.2rem var(--pokeymanz-font-title);
+    color: var(--text-color);
+
+    &::before,
+    &::after {
+      content: "";
+      flex: 1;
+      height: 2px;
+      opacity: 0.8;
+    }
+
+    &::before {
+      background: linear-gradient(
+        90deg,
+        transparent,
+        var(--pokeymanz-color-ui-red)
+      );
+    }
+
+    &::after {
+      background: linear-gradient(
+        90deg,
+        var(--pokeymanz-color-ui-red),
+        transparent
+      );
+    }
+  }
+}

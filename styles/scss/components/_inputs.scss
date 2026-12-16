@@ -1,0 +1,163 @@
+// === Document Name Input ===
+.pokeymanz input.document-name {
+  font-size: 2.5rem;
+  font-weight: bold;
+  font-family: var(--pokeymanz-font-title);
+  margin: 0.1em 0;
+  background-color: rgba(0, 0, 0, 0.1);
+  border: 2px solid;
+  height: auto;
+  color: var(--text-color);
+
+  .body-container & {
+    font-size: 3.5rem;
+  }
+
+  &:disabled {
+    background-color: transparent;
+    border-color: transparent;
+  }
+
+  &:focus {
+    outline: none;
+    background-color: rgba(0, 0, 0, 0.2);
+  }
+}
+
+// === Input Groups ===
+.pokeymanz div.input-group {
+  height: 2rem;
+  background: var(--pokeymanz-color-ui-red);
+  border-radius: 5px;
+  overflow: hidden;
+  color: var(--pokeymanz-color-ui-white);
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+
+  &.currency-group {
+    flex: 0 0 7rem;
+    width: 7rem;
+  }
+
+  input.input-group-field {
+    font-size: 1rem;
+    text-align: center;
+    border-radius: 0;
+    border: 0;
+    color: var(--pokeymanz-color-ui-white);
+    text-overflow: ellipsis;
+
+    &:disabled {
+      pointer-events: all;
+      cursor: text;
+    }
+  }
+
+  label.input-group-label {
+    padding: 0 0.5rem;
+    font-weight: bold;
+  }
+
+  .icon-flex {
+    margin: 0 0.2rem;
+
+    i.input-group-icon {
+      font-size: 1.2rem;
+    }
+  }
+
+  img.input-group-img {
+    margin: auto;
+    border: 0;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 0.4rem;
+    height: inherit;
+  }
+}
+
+// === Type Select Dropdown ===
+.pokeymanz .type-select-container select {
+  border-radius: 5px;
+  border: 1px solid;
+  box-shadow: 0 0 2px;
+  font-size: 18px;
+  height: 25px;
+  text-align: center;
+  font-weight: bold;
+  color: var(--text-color);
+
+  option {
+    text-align: left;
+  }
+}
+
+// === Stat Bar ===
+.stat-bar {
+  .stat-container {
+    border-radius: 0.3rem;
+    border: 3px solid var(--stat-primary);
+    background-color: var(--stat-secondary);
+    box-shadow: 0 0 5px var(--stat-secondary);
+
+    .stat-input {
+      font-size: 1.5rem;
+      height: 1.5rem;
+      width: 2.5ch;
+      border: 0;
+      text-align: center;
+      color: white;
+      background: rgba(0, 0, 0, 0.1);
+      line-height: 0;
+
+      &:is(:focus, :hover) {
+        background: rgba(0, 0, 0, 0.2);
+        outline: none;
+        box-shadow: none;
+      }
+
+      &:disabled {
+        background: transparent;
+      }
+    }
+
+    .stat-icon {
+      font-size: 1.3rem;
+      margin: 0.1rem 0.2rem 0;
+      color: var(--stat-primary);
+    }
+
+    // Stat Color Variants
+    &.toughness-container {
+      --stat-primary: var(--pokeymanz-color-toughness-primary);
+      --stat-secondary: var(--pokeymanz-color-toughness-secondary);
+    }
+
+    &.wounds-container {
+      --stat-primary: var(--pokeymanz-color-wounds-primary);
+      --stat-secondary: var(--pokeymanz-color-wounds-secondary);
+
+      span {
+        font-size: 1.5rem;
+        height: 1.5rem;
+        color: var(--stat-primary);
+        font-weight: bold;
+        line-height: 1;
+      }
+    }
+
+    &.advancement-container {
+      --stat-primary: var(--pokeymanz-color-advancement-primary);
+      --stat-secondary: var(--pokeymanz-color-advancement-secondary);
+    }
+
+    &.experience-container {
+      --stat-primary: var(--pokeymanz-color-experience-primary);
+      --stat-secondary: var(--pokeymanz-color-experience-secondary);
+    }
+
+    &:is(.advancement-container, .experience-container) .stat-input {
+      width: 3rem;
+    }
+  }
+}

@@ -1,0 +1,88 @@
+// === Spacing Utilities ===
+$spacings: (
+  "0": 0,
+  "sm": 0.5rem,
+  "md": 1rem,
+  "lg": 1.5rem,
+);
+
+.pokeymanz.sheet {
+  @each $name, $value in $spacings {
+    .spacing--p-#{$name} {
+      padding: $value;
+    }
+    .spacing--m-#{$name} {
+      margin: $value;
+    }
+  }
+}
+
+// === Flexbox Utilities ===
+.flex {
+  display: flex;
+}
+.flex-row {
+  flex-direction: row;
+}
+.flex-col {
+  flex-direction: column;
+}
+.flex-wrap {
+  flex-wrap: wrap;
+}
+.flex-nowrap {
+  flex-wrap: nowrap;
+}
+
+.justify-start {
+  justify-content: flex-start;
+}
+.justify-center {
+  justify-content: center;
+}
+.justify-end {
+  justify-content: flex-end;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.justify-around {
+  justify-content: space-around;
+}
+
+.items-start {
+  align-items: flex-start;
+}
+.items-center {
+  align-items: center;
+}
+.items-end {
+  align-items: flex-end;
+}
+
+// === Grid Utilities ===
+.grid {
+  display: grid;
+}
+
+@for $i from 1 through 6 {
+  .grid-cols-#{$i} {
+    grid-template-columns: repeat(#{$i}, 1fr);
+  }
+}
+
+@for $i from 1 through 3 {
+  .grid-rows-#{$i} {
+    grid-template-rows: repeat(#{$i}, 1fr);
+  }
+}
+
+.place-center {
+  place-items: center;
+}
+.place-start {
+  place-items: start;
+}
+.place-end {
+  place-items: end;
+}

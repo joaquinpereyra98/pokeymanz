@@ -1,0 +1,48 @@
+.pokeymanz.sheet {
+  background-color: var(--background-color);
+  scrollbar-color: var(--pokeymanz-color-ui-red) var(--color-scrollbar-track);
+
+  :is(a.button, button) {
+    --button-background-color: var(--pokeymanz-color-ui-red);
+    --button-text-color: var(--pokeymanz-color-ui-white);
+    --button-hover-background-color: var(--pokeymanz-color-ui-red);
+    --button-hover-text-color: var(--pokeymanz-color-ui-white);
+    --button-hover-border-color: var(--pokeymanz-color-ui-white);
+
+    &::before {
+      transition: 0.5s;
+    }
+
+    &:hover::before {
+      transform: scale(1.4);
+    }
+  }
+
+  header.window-header {
+    border: 0;
+    background-color: var(--pokeymanz-color-ui-red);
+  }
+
+  section.window-content {
+    margin-top: -2px;
+    padding: 0;
+    --color-scrollbar: var(--pokeymanz-color-ui-red);
+    --color-scrollbar-track: rgba(0, 0, 0, 0.3);
+  }
+
+  section.tab {
+    height: 100%;
+    overflow-y: auto;
+    margin: 10px 0 15px 10px;
+    padding-right: 5px;
+    scrollbar-gutter: stable;
+  }
+
+  &.actor:not(.minimized) {
+    min-width: 660px;
+
+    &.trainer {
+      min-height: 555px;
+    }
+  }
+}

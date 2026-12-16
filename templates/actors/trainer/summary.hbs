@@ -31,10 +31,10 @@
             <div class="pokemon-list">
                 {{#each pokemons.team.docs as |pokemon|}}
                 <div class="info-card pokemon-card flex" data-uuid="{{uuid}}">
-                    <div class="portrait-contianer" data-action="viewExternalActor">
+                    <div class="portrait-container" data-action="viewExternalActor">
                         <img src="{{pokemon.img}}" alt="{{pokemon.name}}">
                     </div>
-                    <div class="card-containter">
+                    <div class="card-container">
                         <div class="title-container flex">
                             <span>
                                 {{pokemon.name}}

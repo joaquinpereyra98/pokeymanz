@@ -1,6 +1,11 @@
-@use 'abstracts';
-@use 'utilities';
-@use 'sheets-parts';
-@use 'components';
-@use "layout";
-@use 'index';
+@use "abstracts/fonts";
+@use "abstracts/variables";
+@use "abstracts/sheet";
+@use "layout/header";
+@use "layout/summary";
+@use "components/badges";
+@use "components/card";
+@use "components/inputs";
+@use "components/lists";
+@use "components/notes";
+@use "utilities/utilities.scss";

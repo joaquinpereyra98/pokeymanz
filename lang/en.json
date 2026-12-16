@@ -172,6 +172,7 @@
       "TargetLabel": "Target",
       "TargetHint": "Choose how the effects are applied—whether to the targeted actors, yourself, or a specific actor set by UUID"
     },
+    "AttributePromptTitle": "{attr} Roll",
     "Description": "Description",
     "GMNotes": "GM Notes",
     "Category": "Category",

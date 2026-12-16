@@ -1,4 +1,3 @@
-import gsap from "/scripts/greensock/esm/all.js";
 import { TEMPLATES_PATH } from "../../constants.mjs";
 
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -9,7 +8,9 @@ const { HandlebarsApplicationMixin } = foundry.applications.api;
  * @import { DocumentSheetMetadata } from "../_types";
  */
 
-export default class BaseActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
+export default class BaseActorSheet extends HandlebarsApplicationMixin(
+  ActorSheetV2,
+) {
   /**
    * Default metadata which applies to each instance of this Document Sheet.
    * @type {Readonly<DocumentSheetMetadata>}
@@ -339,11 +340,12 @@ export default class BaseActorSheet extends HandlebarsApplicationMixin(ActorShee
    * @param {HTMLElement|null} insertAfter - The element to insert after, or null to append.
    * @param {HTMLElement} itemList - The container element for the items/effects.
    */
-  async _movingItemList(li, insertAfter, itemList) {
-    await gsap.to(li, { duration: 0.2, opacity: 0 }); //fade Out
-    if (insertAfter) insertAfter.after(li);
-    else itemList.prepend(li);
-    return gsap.fromTo(li, { opacity: 0 }, { opacity: 1, duration: 0.2 }); //fade in
+  _movingItemList(li, insertAfter, itemList) {
+    return animejs
+      .createTimeline({ defaults: { duration: 200, ease: "outQuad" } })
+      .add(li, { opacity: [1, 0] })
+      .call(() => (insertAfter ? insertAfter.after(li) : itemList.prepend(li)))
+      .add(li, { opacity: [0, 1] });
   }
 
   /* -------------------------------------------- */
@@ -414,6 +416,7 @@ export default class BaseActorSheet extends HandlebarsApplicationMixin(ActorShee
     const prevLi = previousEffectId
       ? effectList.querySelector(`[data-doc-id="${previousEffectId}"]`)
       : null;
+
     await this._movingItemList(li, prevLi, effectList);
 
     return await doc?.update({ disabled: !doc.disabled });
@@ -530,10 +533,10 @@ export default class BaseActorSheet extends HandlebarsApplicationMixin(ActorShee
     const { documentClass, docId } = li.dataset;
     const doc = this.document.getEmbeddedDocument(documentClass, docId);
 
-    gsap.to(li, {
+    animejs.animate(li, {
       height: 0,
       opacity: 0,
-      duration: 0.5,
+      duration: 500,
       onComplete: () => doc?.delete(),
     });
   }

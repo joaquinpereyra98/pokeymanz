@@ -67,13 +67,13 @@
         </div>
         {{/if}}
         {{#if (and trainer.value isPlayMode)}}
-        <div class="tainer-container flex">
+        <div class="trainer-container flex">
             <div class="trainer-portrait flex">
                 <img class="trainer-sheet" src="{{actor.system.trainer.value.img}}"
                     alt="{{actor.system.trainer.value.name}}" data-action="openTrainerSheet">
             </div>
 
-            <div class="edit-switch-contianer">
+            <div class="edit-switch-container">
                 <i class="switch-icon fa-solid fa-backpack {{ ifThen trainer.inTeam 'active' '' }}"></i>
                 <a class="switch-btn" data-action="toggleTrainerTeam">
                     <i class="fa-solid fa-toggle-{{ifThen trainer.inTeam 'off' 'on' }} fa-rotate-90"></i>

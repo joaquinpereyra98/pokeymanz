@@ -1,0 +1,403 @@
+// === Shared: Moves & Abilities ===
+:is(.move-portrait, .ability-portrait) {
+  .drag-line {
+    display: flex;
+    justify-content: center;
+    width: 0.3rem;
+    padding: 0 0.5rem;
+
+    i {
+      padding: 0 0.1rem;
+      background-color: rgba(255, 255, 255, 0.4);
+      border-radius: 1rem;
+      transition: 500ms;
+    }
+
+    &:hover i {
+      background-color: white;
+    }
+  }
+
+  .img-portrait {
+    position: relative;
+    flex-shrink: 0;
+
+    img {
+      position: absolute;
+      inset: 0;
+      border: 0;
+      object-fit: cover;
+      transition: opacity 300ms ease;
+    }
+  }
+}
+
+:is(.move-content, .ability-content) {
+  background-color: rgba(0, 0, 0, 0.3);
+  padding: 0.1rem 0.5rem;
+  border-radius: 0 0 0.5rem 0.5rem;
+
+  .description-content {
+    min-height: 3rem;
+    overflow: hidden;
+
+    * {
+      word-break: break-word;
+    }
+  }
+}
+
+// === Move List ===
+.move-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+
+  .move-container {
+    display: flex;
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .move-portrait {
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 0.4rem 0 0.4rem 0.4rem;
+    padding: 0.5rem 0.5rem 0.5rem 0.1rem;
+
+    .drag-line {
+      height: 4rem;
+    }
+
+    .img-portrait {
+      cursor: pointer;
+      width: 4rem;
+      height: 4rem;
+
+      img {
+        aspect-ratio: 1;
+        border-radius: 0.4rem;
+      }
+
+      .roll-icon {
+        background-color: rgba(255, 255, 255, 0.2);
+        opacity: 0;
+      }
+
+      &:hover .roll-icon {
+        opacity: 1;
+      }
+    }
+  }
+
+  .move-accordion {
+    flex: 1;
+  }
+
+  .move-header {
+    padding: 0.5rem;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 0 0.4rem 0.4rem 0;
+    gap: 0.5rem;
+
+    .move-name {
+      font-size: 1.6rem;
+      flex-grow: 1;
+      height: 1.8rem;
+      color: white;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .move-type {
+      margin: auto;
+    }
+
+    .move-menu {
+      font-size: 1.2rem;
+      margin: auto;
+      padding: 0 0.2rem;
+    }
+  }
+
+  .move-content {
+    margin-right: 1rem;
+  }
+}
+
+// === Abilities List ===
+.pokeymanz.sheet.actor .abilities-list {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr);
+  width: 100%;
+  box-sizing: border-box;
+  gap: 0.5em;
+
+  &.multiple {
+    grid-template-columns: repeat(2, minmax(240px, 1fr));
+  }
+
+  .ability-accordion {
+    width: 100%;
+    min-width: 240px;
+  }
+
+  .ability-container {
+    display: flex;
+    width: 100%;
+  }
+
+  .ability-portrait {
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 0.4rem 0.4rem 0 0.4rem;
+    padding: 0.5rem 0.5rem 0.5rem 0.1rem;
+    width: 100%;
+    display: flex;
+    align-items: center;
+
+    .drag-line {
+      height: 2rem;
+    }
+
+    .img-portrait {
+      width: 2rem;
+      height: 2rem;
+
+      img {
+        width: 100%;
+        height: 100%;
+        border-radius: 0.2rem;
+      }
+    }
+
+    .ability-name {
+      margin-left: 0.5rem;
+      font-size: 1.6rem;
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 2rem;
+      color: white;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .ability-menu {
+      font-size: 1.2rem;
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+  }
+
+  .ability-content {
+    margin-left: 0.5rem;
+  }
+}
+
+// === Pokemon List Grid ===
+.pokeymanz .item-list.pokemon-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(175px, 1fr));
+  align-items: start;
+  gap: 1rem;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  padding: 0.5rem;
+
+  .pokemon-card {
+    container-type: inline-size;
+    display: flex;
+    padding: 0.4rem;
+    gap: 0.5rem;
+    border-radius: 10px;
+    box-shadow: 0 0 0.4em;
+    background: var(--card-color);
+    position: relative;
+
+    .pokemon-portrait {
+      flex: 0 0 clamp(4rem, 35cqi, 5rem);
+      height: clamp(4rem, 35cqi, 5rem);
+      aspect-ratio: 1;
+
+      img.profile-img {
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.3);
+        border-radius: 10px;
+        border: 4px solid var(--pokeymanz-color-ui-red);
+        object-fit: cover;
+        object-position: top center;
+        cursor: pointer;
+      }
+    }
+
+    .pokemon-header {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+
+      .pokemon-name {
+        color: var(--pokeymanz-color-ui-white);
+        font-size: 1.25rem;
+        font-weight: bold;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        width: 100%;
+      }
+
+      .pokemon-types {
+        display: flex;
+        align-items: center;
+        gap: 0.2rem;
+
+        .type-badge {
+          padding: 0.1em;
+        }
+      }
+    }
+
+    .pokemon-controls {
+      position: absolute;
+      bottom: 0.5rem;
+      right: 0.5rem;
+    }
+  }
+}
+
+// === Item Grid & List ===
+.pokeymanz {
+  .item-grid {
+    display: grid;
+    grid-template-columns: 2fr 70px;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.6rem;
+
+    .item-name {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .item-data {
+      text-align: center;
+    }
+
+    .item-controls {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: nowrap;
+      gap: 0.2rem;
+      font-size: var(--font-size-14);
+
+      a {
+        text-align: center;
+      }
+    }
+  }
+
+  .items-header {
+    background-color: var(--pokeymanz-color-ui-red);
+    color: var(--pokeymanz-color-ui-white);
+    font-size: large;
+    font-weight: bold;
+    border-radius: 0.4rem 0.4rem 0 0;
+    margin-top: 0.5rem;
+  }
+
+  .accordion-icon {
+    display: flex;
+    align-items: center;
+    opacity: 0.5;
+    transition: opacity 0.3s;
+    cursor: pointer;
+    width: fit-content;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  .item-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background-color: rgba(0, 0, 0, 0.3);
+
+    .item {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: var(--font-size-16);
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      &:hover {
+        background-color: rgba(0, 0, 0, 0.3);
+      }
+
+      &:not(.collapsed) .item-description {
+        border-top: 1px dashed rgba(255, 255, 255, 0.15);
+      }
+    }
+  }
+
+  .item-description {
+    padding: 0 0.5rem;
+    font-size: var(--font-size-14);
+  }
+}
+
+// === Tab-Specific Grid Overrides ===
+.pokeymanz.sheet {
+  &.actor {
+    .tab.inventory {
+      .currency-container {
+        display: flex;
+        justify-content: flex-end;
+        margin: 0.5rem;
+      }
+
+      .item-grid {
+        grid-template-columns: auto 2fr 1fr 1fr 1fr 70px;
+      }
+    }
+
+    .tab.features .item-grid {
+      grid-template-columns: auto 2fr 1fr 70px;
+    }
+  }
+
+  .tab.effects .item-grid {
+    grid-template-columns: auto 2fr 1fr 1fr 70px;
+  }
+
+  .tab.pokemon {
+    .item-grid {
+      grid-template-columns: auto 2fr 70px;
+    }
+
+    .pokemons-trainer {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+
+      > section.items-list {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+
+        .item-list {
+          flex: 1;
+        }
+      }
+    }
+  }
+}

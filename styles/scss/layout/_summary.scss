@@ -1,0 +1,168 @@
+.summary-header {
+  gap: 0.5rem;
+
+  .portrait {
+    --profile-img-size: clamp(130px, 20%, 200px);
+    flex-shrink: 0;
+    width: var(--profile-img-size);
+    aspect-ratio: 1;
+
+    .profile-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      border: 0.3em solid var(--pokeymanz-color-ui-red);
+      object-fit: cover;
+      object-position: top center;
+    }
+  }
+
+  .summary-inputs {
+    width: calc(100% - var(--profile-img-size) - 1rem);
+
+    input.document-name {
+      font-size: 3rem;
+      height: 3rem;
+    }
+
+    .input-groups {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.2rem;
+
+      .equipped-btn {
+        font-size: 1.2rem;
+        --button-size: 2rem;
+
+        &:hover::before {
+          transform: scale(1.1);
+        }
+      }
+    }
+  }
+}
+
+section.summary.tab {
+  .sidebar-card {
+    width: max(30%, 230px);
+    min-width: 230px;
+    gap: 0.5rem;
+    display: flex;
+    flex-direction: column;
+
+    .portrait .profile-img {
+      min-height: 200px;
+      max-height: 280px;
+      width: 100%;
+    }
+
+    .types-container {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+
+      .type-badge {
+        flex: 0 0 auto;
+        max-width: 50%;
+      }
+    }
+
+    .trainer-fields-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      .trainer-container {
+        overflow: hidden;
+        border-radius: 10px;
+        border: 3px solid var(--pokeymanz-color-ui-red);
+      }
+
+      .trainer-portrait img {
+        height: 70px;
+        width: 70px;
+        object-fit: cover;
+        object-position: top center;
+      }
+
+      .edit-switch-container {
+        color: var(--pokeymanz-color-ui-red);
+        background: var(--pokemon-card-2);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-around;
+        flex: 0 0 20px;
+
+        .switch-icon {
+          font-size: 12px;
+          transition: 500ms;
+          opacity: 0.7;
+
+          &.active {
+            transform: scale(1.2);
+            opacity: 1;
+          }
+        }
+
+        .switch-btn {
+          height: 20px;
+          font-size: 20px;
+          margin: 0 5px;
+        }
+      }
+    }
+  }
+
+  .body-container {
+    width: max(70%, 280px);
+    min-width: 280px;
+    margin-left: 10px;
+    gap: 0.5rem;
+
+    .details-container {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .list-header {
+      margin-right: 0.5rem;
+
+      a.icon {
+        font-size: 1rem;
+      }
+    }
+  }
+}
+
+// === Item Sheet Overrides ===
+.item section.summary.tab {
+  .sidebar-card {
+    width: max(30%, 190px);
+    min-width: 190px;
+
+    .portrait .profile-img {
+      min-height: 160px;
+      max-height: 230px;
+    }
+  }
+
+  .body-container {
+    width: max(70%, 200px);
+    min-width: 200px;
+  }
+}
+
+// === Actor Summary Tab Overrides ===
+.pokeymanz.sheet.actor .tab.summary {
+  .details-container div.input-group {
+    width: 0;
+  }
+
+  .pokemon-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
