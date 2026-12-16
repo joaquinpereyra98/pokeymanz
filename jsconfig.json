@@ -7,7 +7,7 @@
       "@common/*": ["./foundry/common/*"],
     }
   },
-  "exclude": ["node_modules", "**/node_modules/*"],
+  "exclude": ["node_modules", "**/node_modules/*", "foundry"],
   "include": ["pokeymanz.mjs", "foundry/client/client.mjs", "global.d.ts", "src/*"],
   "typeAcquisition": {
     "include": ["jquery", "pixi.js"]
