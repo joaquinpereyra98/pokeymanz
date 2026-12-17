@@ -1,9 +1,9 @@
 name: Create System Files For GitHub Release
 
 env:
-  project_url: 'https://github.com/${{github.repository}}' 
-  latest_manifest_url: 'https://github.com/${{github.repository}}/releases/latest/download/system.json'
-  release_system_url: 'https://github.com/${{github.repository}}/releases/download/${{github.event.release.tag_name}}/system.zip'
+  project_url: "https://github.com/${{github.repository}}"
+  latest_manifest_url: "https://github.com/${{github.repository}}/releases/latest/download/system.json"
+  release_system_url: "https://github.com/${{github.repository}}/releases/download/${{github.event.release.tag_name}}/system.zip"
 
 on:
   release:
@@ -23,7 +23,7 @@ jobs:
         id: sub_manifest_link_version
         uses: cschleiden/replace-tokens@v1
         with:
-          files: 'system.json'
+          files: "system.json"
         env:
           VERSION: ${{ github.event.release.tag_name }}
           URL: ${{ env.project_url }}
@@ -37,7 +37,9 @@ jobs:
         run: |
           npm run build --if-present
           mv --force public/pokeymanz.mjs pokeymanz.mjs
-
+      - name: Build CSS
+        run: |
+          npm run build:css --if-present
       - name: Create System Archive
         run: |
           zip --recurse-paths ./system.zip \
@@ -59,6 +61,6 @@ jobs:
           draft: false
           prerelease: ${{ github.event.release.prerelease }}
           token: ${{ secrets.GITHUB_TOKEN }}
-          artifacts: './system.json, ./system.zip'
+          artifacts: "./system.json, ./system.zip"
           tag: ${{ github.event.release.tag_name }}
           body: ${{ github.event.release.body }}
