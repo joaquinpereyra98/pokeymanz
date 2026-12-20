@@ -49,6 +49,9 @@
       },
       "pokemon": {
         "htmlFields": ["notes.pokedexEntry", "stats.ability"]
+      },
+      "playerPokemon": {
+        "htmlFields": ["notes.pokedexEntry", "stats.ability"]
       }
     },
     "Item": {

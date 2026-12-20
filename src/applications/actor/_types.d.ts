@@ -14,6 +14,14 @@ declare module "./pokemon-sheet.mjs" {
   }
 }
 
+declare module "./player-pokemon-sheet.mjs" {
+  export default interface PlayerPokemonSheet {
+    actor: Omit<documents.PokeymanzActor, "system"> & {
+      system: data.actor.PlayerPokemonData;
+    };
+  }
+}
+
 declare module "./trainer-sheet.mjs" {
   export default interface TrainerSheet {
     actor: Omit<documents.PokeymanzActor, "system"> & {

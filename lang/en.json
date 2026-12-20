@@ -5,7 +5,8 @@
   "TYPES": {
     "Actor": {
       "trainer": "Trainer",
-      "pokemon": "Pokemon"
+      "pokemon": "Pokemon",
+      "playerPokemon": "Player Pokemon"
     },
     "Item": {
       "ability": "Ability",
@@ -18,6 +19,7 @@
     "SHEETS": {
       "PokemonSheet": "Pokeymanz Pokemon Sheet",
       "TrainerSheet": "Pokeymanz Trainer Sheet",
+      "PlayerPokemonSheet": "Pokeymanz Player Pokemon Sheet",
       "AbilitySheet": "Pokeymanz Ability Sheet",
       "FeatSheet": "Pokeymanz Feat Sheet",
       "GearSheet": "Pokeymanz Gear Sheet",
@@ -50,6 +52,22 @@
         }
       }
     },
+    "PLAYER_POKEMON": {
+      "FIELDS": {
+        "attributes": {
+          "heart": { "label": "Heart" },
+          "strength": { "label": "Strength" },
+          "wisdom": { "label": "Wisdom" },
+          "acuity": { "label": "Acuity" }
+        },
+        "details": {
+          "calling": { "label": "Calling" },
+          "species": { "label": "Specie" },
+          "pronouns": { "label": "Pronouns" },
+          "age": { "label": "Age" }
+        }
+      }
+    },
     "POKEMON": {
       "FIELDS": {
         "details": {
@@ -69,13 +87,6 @@
           }
         }
       }
-    },
-    "Attributes": {
-      "Label": "Attributes",
-      "Heart": "Heart",
-      "Fitness": "Fitness",
-      "Research": "Research",
-      "Tactics": "Tactics"
     },
     "ItemTypes": {
       "Edge": "Edge",

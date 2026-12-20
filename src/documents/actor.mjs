@@ -16,6 +16,18 @@ export default class PokeymanzActor extends foundry.documents.Actor {
     });
   }
 
+  /** @inheritDoc */
+  static getDefaultArtwork(actorData) {
+    const img =
+      CONFIG.POKEYMANZ.actors[actorData.type].img ?? this.DEFAULT_ICON;
+    return {
+      img: img,
+      texture: {
+        src: img,
+      },
+    };
+  }
+
   /**@inheritdoc */
   render(force = false, context = {}) {
     super.render(force, context);
@@ -30,6 +42,9 @@ export default class PokeymanzActor extends foundry.documents.Actor {
     switch (this.type) {
       case "trainer":
         data.initiativeFormula = data.attributes.tactics.formula;
+        break;
+      case "playerPokemon":
+        data.initiativeFormula = data.attributes.acuity.formula;
         break;
       case "pokemon":
         data.initiativeFormula = "1d6x";
