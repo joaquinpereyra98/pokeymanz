@@ -9,13 +9,13 @@ export default class TrainerDocumentField
    * @param {foundry.data.types.DataFieldContext} [context]      Additional context which describes the field
    */
   constructor(options = {}, context = {}) {
+    options.nullable ??= true;
     super(foundry.documents.BaseActor, options, context);
   }
 
   /** @inheritdoc */
   static get _defaults() {
     return Object.assign(super._defaults, {
-      required: false,
       choices: () =>
         game.actors.reduce((acc, a) => {
           if (a.type === "trainer") acc[a.id] = a.name;

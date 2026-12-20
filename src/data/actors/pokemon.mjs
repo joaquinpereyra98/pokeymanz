@@ -27,7 +27,7 @@ export default class PokemonData extends BaseActorData {
         pokedexEntry: new NotesHTMLField(),
       }),
       trainer: new fields.SchemaField({
-        value: new TrainerDocumentField(foundry.documents.BaseActor),
+        value: new TrainerDocumentField(),
         inTeam: new fields.BooleanField({ initial: false }),
       }),
     };
