@@ -220,5 +220,18 @@ export const POKEYMANZ = {
       icon: "fa-solid fa-foot-wing",
     },
   },
+  actors: {
+    trainer: {
+      icon: "fa-solid fa-user",
+    },
+    pokemon: {
+      icon: "fa-solid fa-rabbit",
+      img: `${SYSTEM_CONST.ASSETS_PATH}/icons/actors/anteater.svg`,
+    },
+    playerPokemon: {
+      icon: "fa-solid fa-rabbit-running",
+      img: `${SYSTEM_CONST.ASSETS_PATH}/icons/actors/capybara.svg`,
+    },
+  },
   diceSteps: [4, 6, 8, 10, 12],
 };

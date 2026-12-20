@@ -153,16 +153,6 @@ export default class PokemonSheet extends InteractiveUIFeaturesMixin(
   }
 
   /* -------------------------------------------- */
-
-  /** @inheritDoc */
-  _processFormData(event, form, formData) {
-    console.log(event, form, formData);
-    const submitData = super._processFormData(event, form, formData);
-    if(submitData?.system?.trainer?.value === "") submitData.system.trainer.value = null;
-    return submitData;
-  }
-
-  /* -------------------------------------------- */
   /*  Event Listeners and Handlers                */
   /* -------------------------------------------- */
 

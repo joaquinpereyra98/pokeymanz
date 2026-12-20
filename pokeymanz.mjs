@@ -19,6 +19,7 @@ Hooks.once("init", () => {
   /*Registering data models*/
   Object.assign(CONFIG.Actor.dataModels, {
     trainer: data.actor.TrainerData,
+    playerPokemon: data.actor.PlayerPokemonData,
     pokemon: data.actor.PokemonData,
   });
   Object.assign(CONFIG.Item.dataModels, {
@@ -39,6 +40,15 @@ Hooks.once("init", () => {
     {
       types: ["trainer"],
       label: "POKEYMANZ.TrainerSheet",
+    },
+  );
+
+  foundry.documents.collections.Actors.registerSheet(
+    "Player Pokemon Sheet",
+    apps.actor.PlayerPokemonSheet,
+    {
+      types: ["playerPokemon"],
+      label: "POKEYMANZ.PlayerPokemon",
     },
   );
 

@@ -33,8 +33,8 @@ export default class TrainerSheet extends InteractiveUIFeaturesMixin(BaseActorSh
     actions: {
       createFeat: TrainerSheet.#createFeat,
       createPokemon: TrainerSheet.#createPokemon,
-      viewExternalActor: TrainerSheet._viewExternalActor,
-      togglePokemonTeam: TrainerSheet._togglePokemonTeam,
+      viewExternalActor: TrainerSheet.#viewExternalActor,
+      togglePokemonTeam: TrainerSheet.#togglePokemonTeam,
     },
   };
 
@@ -305,7 +305,7 @@ export default class TrainerSheet extends InteractiveUIFeaturesMixin(BaseActorSh
    *
    * @type {foundry.applications.types.ApplicationClickAction}
    */
-  static _viewExternalActor(_, target) {
+  static #viewExternalActor(_, target) {
     const { uuid } = target.closest("[data-uuid]")?.dataset;
     if (!uuid) return;
     const actor = foundry.utils.fromUuidSync(uuid);
@@ -316,7 +316,7 @@ export default class TrainerSheet extends InteractiveUIFeaturesMixin(BaseActorSh
    *
    * @type {foundry.applications.types.ApplicationClickAction}
    */
-  static async _togglePokemonTeam(_, target) {
+  static async #togglePokemonTeam(_, target) {
     const { uuid } = target.closest("[data-uuid]")?.dataset;
     if (!uuid) return;
 

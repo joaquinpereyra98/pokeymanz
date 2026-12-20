@@ -41,7 +41,7 @@
   &.actor:not(.minimized) {
     min-width: 660px;
 
-    &.trainer {
+    &.trainer, .player-pokemon {
       min-height: 555px;
     }
   }

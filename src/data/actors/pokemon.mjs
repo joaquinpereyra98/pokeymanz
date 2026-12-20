@@ -35,10 +35,6 @@ export default class PokemonData extends BaseActorData {
 
   /* -------------------------------------------- */
 
-  get ability() {}
-
-  /* -------------------------------------------- */
-
   async _preCreate(data, options, user) {
     const allowed = await super._preCreate(data, options, user);
     if (allowed === false) return false;

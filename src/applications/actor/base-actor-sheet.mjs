@@ -37,7 +37,6 @@ export default class BaseActorSheet extends HandlebarsApplicationMixin(ActorShee
     window: {
       resizable: true,
       minizable: true,
-      icon: "fa-solid fa-user",
     },
     form: {
       submitOnChange: true,
@@ -97,6 +96,21 @@ export default class BaseActorSheet extends HandlebarsApplicationMixin(ActorShee
       scrollable: [""],
     },
   };
+
+    /** @inheritDoc */
+    _initializeApplicationOptions(options) {
+      options = super._initializeApplicationOptions(options);
+  
+      foundry.utils.setProperty(
+        options,
+        "window.icon",
+        CONFIG.POKEYMANZ.actors[options.document.type]?.icon ??
+          "fa-solid fa-user",
+      );
+  
+      return options;
+    }
+  
 
   /* -------------------------------------------- */
   /*  Drop-Down Menus                             */

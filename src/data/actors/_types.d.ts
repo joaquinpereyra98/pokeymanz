@@ -1,13 +1,13 @@
-import PokeymanzActor from "../../documents/actor.mjs";
-import { AttributeDiceData } from "../commons/attribute-dice-field.mjs";
+import type PokeymanzActor from "../../documents/actor.mjs";
+import type { AttributeDiceData } from "../commons/attribute-dice-field.mjs";
+import type BaseActorData from "./base-actor.mjs";
+
 /**
- =========================
- * Base Actor Data Model 
- =========================
+ * Base Actor Data Model
  */
-interface BaseActorStats {
+export interface BaseActorStats {
   toughness: {
-    value: numberM;
+    value: number;
   };
   pokemonTypes: {
     primary: {
@@ -31,13 +31,35 @@ declare module "./base-actor.mjs" {
 }
 
 /**
- =========================
- * Pokemon Actor Data Model 
- =========================
+ * Pokemon Player Actor Data Model
+ */
+declare module "./player-pokemon.mjs" {
+  export default interface PlayerPokemonData {
+    attributes: {
+      heart: AttributeDiceData;
+      strength: AttributeDiceData;
+      wisdom: AttributeDiceData;
+      acuity: AttributeDiceData;
+    };
+    details: {
+      calling: string;
+      species: string;
+      pronouns: string;
+      age: number;
+    };
+    currency: number;
+    notes: {
+      biography: string;
+      pokedexEntry: string;
+    };
+  }
+}
+
+/**
+ * Pokemon Actor Data Model
  */
 declare module "./pokemon.mjs" {
   export default interface PokemonData {
-    stats: BaseActorStats & {};
     details: {
       species: string;
       gender: string;
@@ -53,14 +75,10 @@ declare module "./pokemon.mjs" {
 }
 
 /**
- =========================
- * Trainer Actor Data Model 
- =========================
+ * Trainer Actor Data Model
  */
-
 declare module "./trainer.mjs" {
   export default interface TrainerData {
-    stats: BaseActorStats;
     attributes: {
       heart: AttributeDiceData;
       fitness: AttributeDiceData;
