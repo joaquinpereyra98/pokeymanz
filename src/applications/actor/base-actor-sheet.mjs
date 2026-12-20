@@ -5,12 +5,10 @@ const { HandlebarsApplicationMixin } = foundry.applications.api;
 
 /**
  * @import { HandlebarsTemplatePart } from "@client/applications/api/handlebars-application.mjs"
- * @import { DocumentSheetMetadata } from "../_types";
+ * @import { DocumentSheetMetadata, PartContextHandler } from "../_types";
  */
 
-export default class BaseActorSheet extends HandlebarsApplicationMixin(
-  ActorSheetV2,
-) {
+export default class BaseActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   /**
    * Default metadata which applies to each instance of this Document Sheet.
    * @type {Readonly<DocumentSheetMetadata>}
@@ -192,7 +190,7 @@ export default class BaseActorSheet extends HandlebarsApplicationMixin(
     }
 
     const handlerName = `_prepare${partId.capitalize()}Part`;
-    /**@type {import("./_types").PartContextHandler} */
+    /**@type {PartContextHandler} */
     const handler = this[handlerName];
 
     if (typeof handler === "function")
@@ -201,32 +199,7 @@ export default class BaseActorSheet extends HandlebarsApplicationMixin(
     return context;
   }
 
-  _prepareEffects() {
-    const categories = {
-      temporary: {
-        type: "temporary",
-        label: game.i18n.localize("POKEYMANZ.Effect.Temporary"),
-        effects: this.document.temporaryEffectsActive,
-      },
-      passive: {
-        type: "passive",
-        label: game.i18n.localize("POKEYMANZ.Effect.Passive"),
-        effects: this.document.passiveEffects,
-      },
-      inactive: {
-        type: "inactive",
-        label: game.i18n.localize("POKEYMANZ.Effect.Inactive"),
-        effects: this.document.inactiveEffects,
-      },
-    };
-
-    for (const c of Object.values(categories)) {
-      c.effects.sort((a, b) => (a.sort || 0) - (b.sort || 0));
-    }
-    return categories;
-  }
-
-  /**@type {import("./_types").PartContextHandler} */
+  /**@type {PartContextHandler} */
   async _prepareEffectsPart(context) {
     const { temporaryEffectsActive, passiveEffects, inactiveEffects } =
       this.actor;
